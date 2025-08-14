@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>NIMCET Test Series</title>
+    
+    <!-- Google Fonts: Poppins for a modern, clean look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax for rendering mathematical equations -->
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        /* --- Global Styles & Resets --- */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --primary-start-color: #667eea;
+            --primary-end-color: #764ba2;
+            --accent-color: #20E2D7;
+            --accent-dark-color: #18A9A1;
+            --contact-color: #25D366;
+            --contact-dark-color: #128C7E;
+            --bg-color: #f4f7fc;
+            --card-bg-color: #ffffff;
+            --text-primary-color: #1e293b;
+            --text-secondary-color: #64748b;
+            --white-color: #ffffff;
+            --danger-color: #ef4444;
+            --success-color: #22c55e;
+            --warning-color: #f59e0b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        html, body {
+            height: 100%; width: 100%; font-family: 'Poppins', sans-serif;
+            background-color: #e0e5ec; color: var(--text-primary-color);
+            overflow: hidden; display: flex; justify-content: center; align-items: center;
+        }
+
+        /* --- MOBILE-FIRST STYLES --- */
+        #app-container {
+            position: relative; width: 100%; height: 100%;
+            background-color: var(--bg-color); overflow: hidden;
+            max-width: 450px; max-height: 850px;
+        }
+        
+        .page {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; background-color: var(--bg-color);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease-in-out;
+            z-index: 10;
+            visibility: hidden; opacity: 0;
+        }
+        
+        .page.active {
+            transform: translateX(0);
+            pointer-events: auto;
+            z-index: 20;
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .page.inactive-left {
+            transform: translateX(-30%);
+            z-index: 15;
+            opacity: 0.8;
+            pointer-events: none;
+            visibility: visible;
+        }
+        
+        .app-bar {
+            flex-shrink: 0; width: 100%; padding: 16px 20px; background: var(--primary-gradient);
+            color: var(--white-color); font-size: 20px; font-weight: 600; box-shadow: var(--shadow-md);
+            display: flex; justify-content: space-between; align-items: center; z-index: 100;
+        }
+
+        .content-area { flex-grow: 1; overflow-y: auto; padding: 24px; }
+        
+        .main-button {
+            display: block; width: 100%; padding: 16px; border: none; border-radius: 12px;
+            background: var(--primary-gradient); color: var(--white-color); font-size: 18px; font-weight: 600;
+            text-align: center; cursor: pointer; box-shadow: var(--shadow-md); transition: all 0.3s ease; text-decoration: none;
+        }
+        .main-button:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+        .main-button:active { transform: translateY(0px) scale(0.98); box-shadow: var(--shadow-sm); }
+        .secondary-button { background: var(--accent-color); }
+        .secondary-button:hover { background: var(--accent-dark-color); box-shadow: 0 6px 12px rgba(32, 226, 215, 0.3); }
+
+        .back-button { background: none; border: none; color: white; font-size: 28px; cursor: pointer; padding-right: 10px;}
+        h1, h2, h3 { color: var(--text-primary-color); margin-bottom: 16px; font-weight: 600; }
+        
+        #home-page { background-color: var(--card-bg-color); }
+        #home-page .content-area { text-align: center; padding: 0; }
+        .hero-section { background: var(--primary-gradient); padding: 40px 24px; color: var(--white-color); border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; }
+        .hero-section .icon { width: 72px; height: 72px; margin-bottom: 16px; fill: var(--white-color); }
+        .hero-section h1 { font-size: 36px; font-weight: 700; color: var(--white-color); }
+        .subject-heading { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.9); margin-top: -10px; margin-bottom: 8px; }
+        .tagline { font-size: 16px; color: rgba(255,255,255,0.8); margin: 0; }
+        .home-content-wrapper { padding: 24px; }
+        #start-test-btn { max-width: 350px; margin: 0 auto 30px auto; background: var(--accent-color); }
+        #start-test-btn:hover { background: var(--accent-dark-color); box-shadow: 0 6px 12px rgba(32, 226, 215, 0.3); }
+        .rules-container { text-align: left; }
+        .rules-container h3 { text-align: center; font-size: 20px; color: var(--text-primary-color); }
+        .rules-container ol { list-style: none; padding-left: 0; counter-reset: rule-counter; }
+        .rules-container li { 
+            counter-increment: rule-counter; margin-bottom: 16px; line-height: 1.6; color: var(--text-secondary-color);
+            display: flex; align-items: flex-start; opacity: 0; animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .rules-container li::before {
+            content: counter(rule-counter); font-weight: 600; font-size: 14px; background-color: var(--primary-start-color);
+            color: white; min-width: 24px; height: 24px; border-radius: 50%; display: inline-grid;
+            place-items: center; margin-right: 12px; flex-shrink: 0; margin-top: 2px;
+        }
+
+        #test-page .app-bar-content { display: flex; justify-content: space-between; align-items: center; width: 100%; font-weight: 500;}
+        #timer { font-size: 18px; font-weight: 700; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 8px; }
+        #timer-progress-bar-container { position: absolute; bottom: 0; left:0; height: 4px; width: 100%; background-color: rgba(0,0,0,0.1); }
+        #timer-progress-bar { height: 100%; width: 100%; background-color: var(--accent-color); transition: width 1s linear; }
+        
+        .question-text { font-size: 18px; font-weight: 500; line-height: 1.7; margin-bottom: 30px; overflow-x: auto; padding-bottom: 10px; -webkit-overflow-scrolling: touch; }
+        .options-container .option { 
+            display: flex; align-items: center; padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 12px; 
+            cursor: pointer; transition: all 0.2s ease-in-out; background-color: var(--card-bg-color);
+            opacity: 0; animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .options-container .option:hover { border-color: var(--primary-start-color); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .options-container .option.selected { 
+            background-color: var(--primary-start-color); border-color: var(--primary-start-color); color: var(--white-color);
+            font-weight: 600; transform: translateY(-2px) scale(1.01); box-shadow: 0 7px 15px -3px rgba(102, 126, 234, 0.4);
+        }
+        .options-container.disabled .option { cursor: not-allowed; background-color: #e9ecef; color: #adb5bd; border-color: var(--border-color); animation: none; }
+        .options-container.disabled .option:hover, .options-container.disabled .option.selected { transform: none; box-shadow: none; background-color: #e9ecef; border-color: var(--border-color); }
+        .option-label { margin-right: 15px; font-weight: 600; min-width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background-color: var(--bg-color); color: var(--text-primary-color); transition: all 0.2s ease-in-out; }
+        .option.selected .option-label { background-color: rgba(255,255,255,0.2); color: white; }
+        .navigation-footer { margin-top: auto; padding: 16px 24px; background-color: var(--card-bg-color); flex-shrink: 0; border-top: 1px solid var(--border-color); }
+        .nav-button.next.finish { background: var(--accent-color); }
+        .nav-button.next.finish:hover { background: var(--accent-dark-color); box-shadow: 0 6px 12px rgba(32, 226, 215, 0.3); }
+
+        #result-page .content-area { text-align: center; }
+        .score-circle { 
+            width: 180px; height: 180px; border-radius: 50%; margin: 20px auto; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; position: relative; background: var(--card-bg-color); box-shadow: var(--shadow-lg);
+        }
+        .score-circle::before { content: ''; position: absolute; top: -8px; left: -8px; right: -8px; bottom: -8px; border-radius: 50%; padding: 8px; background: var(--primary-gradient); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+        .score-circle .score { font-size: 48px; font-weight: 700; color: var(--text-primary-color); }
+        .score-circle .total-score { font-size: 16px; color: var(--text-secondary-color); margin-top: -5px; }
+        .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 30px 0; }
+        .metric-card { background-color: var(--card-bg-color); padding: 20px; border-radius: 16px; box-shadow: var(--shadow-md); opacity: 0; animation: fadeInUp 0.5s ease-out forwards; }
+        .metric-value { font-size: 28px; font-weight: 700; color: var(--text-primary-color); }
+        .metric-label { font-size: 14px; color: var(--text-secondary-color); }
+        #correct-answers { color: var(--success-color); }
+        #incorrect-answers { color: var(--danger-color); }
+        #result-page .main-button { max-width: 350px; margin: 10px auto; }
+        .contact-button { background: var(--contact-color); }
+        .contact-button:hover { background: var(--contact-dark-color); box-shadow: 0 6px 12px rgba(37, 211, 102, 0.3); }
+        .disclaimer { margin-top: 20px; font-size: 14px; color: var(--text-secondary-color); padding: 0 20px; max-width: 400px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        
+        #mistakes-page .app-bar { background: var(--card-bg-color); color: var(--text-primary-color); box-shadow: var(--shadow-sm); }
+        #mistakes-page .back-button { color: var(--text-primary-color); }
+        .mistake-item { 
+            padding: 20px; margin-bottom: 20px; border-radius: 16px; background-color: var(--card-bg-color);
+            box-shadow: var(--shadow-md); border-left: 5px solid var(--danger-color);
+            opacity: 0; animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .mistake-question, .mistake-explanation { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .mistake-question { font-weight: 600; margin-bottom: 16px; padding-bottom: 10px; }
+        .mistake-answers p { margin-bottom: 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-color); word-wrap: break-word; overflow-wrap: break-word; }
+        .mistake-answers .your-answer { background-color: #fee2e2; border-color: var(--danger-color); color: #b91c1c; }
+        .mistake-answers .correct-answer { background-color: #dcfce7; border-color: var(--success-color); color: #15803d;}
+        .mistake-explanation { margin-top: 20px; padding: 16px; background-color: #f8fafc; border-left: 4px solid var(--primary-start-color); border-radius: 8px; }
+        .mistake-explanation h4 { margin-bottom: 8px; color: var(--primary-end-color); font-weight: 600; }
+        .mistake-explanation p { word-wrap: break-word; overflow-wrap: break-word; line-height: 1.7; }
+        
+        /* --- Dialog Styles --- */
+        .dialog-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .dialog-overlay:not(.hidden) {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .dialog-box {
+            background-color: var(--card-bg-color);
+            padding: 24px 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            max-width: 90%;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+        }
+        .dialog-overlay:not(.hidden) .dialog-box {
+            transform: scale(1);
+        }
+        .dialog-message {
+            font-size: 18px;
+            color: var(--text-primary-color);
+            margin-bottom: 24px;
+        }
+        .dialog-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .dialog-button {
+            padding: 10px 24px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .dialog-button.primary {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        .dialog-button.primary:hover {
+            background-color: #b91c1c;
+        }
+        .dialog-button.secondary {
+            background-color: var(--border-color);
+            color: var(--text-secondary-color);
+        }
+        .dialog-button.secondary:hover {
+            background-color: #d1d5db;
+        }
+        
+        .desktop-layout-split { display: block; } /* Default for mobile */
+
+        /* --- DESKTOP & TABLET STYLES (min-width: 768px) --- */
+        @media (min-width: 768px) {
+            #app-container {
+                max-width: 1200px; max-height: 90vh;
+                border-radius: 24px;
+                box-shadow: var(--shadow-lg);
+            }
+            .page { transition: opacity 0.4s ease-in-out; }
+            .page.inactive-left { transform: none; opacity: 0.5; }
+            .page.active { transform: none; }
+
+            .content-area {
+                padding: 40px;
+            }
+            .desktop-layout-split {
+                display: grid;
+                grid-template-columns: 40% 1fr;
+                gap: 50px;
+                align-items: center;
+                height: 100%;
+                padding: 0;
+            }
+
+            #home-page .content-area { display: flex; }
+            #home-page .hero-section {
+                border-radius: 0; display: flex; flex-direction: column; justify-content: center;
+                height: 100%; padding: 40px;
+            }
+            #home-page .hero-section h1 { font-size: 48px; }
+            #home-page .home-content-wrapper { 
+                padding: 40px; height: 100%; overflow-y: auto;
+            }
+            #home-page .rules-container li { font-size: 15px; }
+            
+            #test-page .content-area { max-width: 800px; margin: 0 auto; }
+            #mistakes-page .content-area { max-width: 900px; margin: 0 auto; }
+
+            #result-page .desktop-layout-split { grid-template-columns: 1fr 1fr; }
+            .results-left-panel, .results-right-panel {
+                display: flex; flex-direction: column; justify-content: center;
+                height: 100%; padding: 20px;
+            }
+            #result-page h2 { font-size: 32px; }
+            .score-circle { width: 220px; height: 220px; }
+            .metrics-grid { grid-template-columns: 1fr 1fr; }
+            #result-page .main-button { margin-top: 16px; margin-bottom: 0; }
+            #retake-test-btn { background: var(--primary-gradient); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+
+        <!-- ==================== HOME PAGE ==================== -->
+        <div id="home-page" class="page">
+            <div class="content-area">
+                <div class="desktop-layout-split">
+                    <div class="hero-section">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 8.47L4.62 8 12 4.47 19.38 8 12 11.47zM12 13.53L4.62 10 12 6.47 19.38 10 12 13.53zM18 20v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4z"/></svg>
+                        <h1>NIMCET Mastery</h1>
+                        <h3 class="subject-heading">Subject: Set Theory</h3>
+                        <p class="tagline">Your Path to Success</p>
+                    </div>
+                    <div class="home-content-wrapper">
+                        <button id="start-test-btn" class="main-button">Start Test</button>
+                        <div class="rules-container">
+                            <h3>Test Guidelines</h3>
+                            <ol id="rules-list">
+                                <li>The test has 30 multiple-choice questions, each carrying 12 marks; 3 marks are deducted for each wrong answer.</li>
+                                <li>Each question has a time limit of 1 minute 30 seconds, making the total test duration approximately 45 minutes.</li>
+                                <li>Once you proceed to the next question, you cannot return to any previous question.</li>
+                                <li>If the time for a question runs out, it will automatically lock, and you will not be able to answer or change it.</li>
+                                <li>Only one option is correct for each question; selecting multiple options is treated as incorrect and attracts negative marking.</li>
+                                <li>Skipping a question gives 0 marks and no penalty.</li>
+                                <li>The maximum possible score is 360 marks, and scores can be negative due to wrong answers.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TEST PAGE ==================== -->
+        <div id="test-page" class="page">
+            <div class="app-bar">
+                <div class="app-bar-content">
+                    <div class="app-bar-title" id="question-number">Question 1 of 30</div>
+                    <div id="timer-container">
+                        <div id="timer" class="timer">01:30</div>
+                    </div>
+                </div>
+                 <div id="timer-progress-bar-container">
+                    <div id="timer-progress-bar"></div>
+                </div>
+            </div>
+            <div class="content-area">
+                <div id="question-container">
+                    <p class="question-text" id="question-text">Loading question...</p>
+                </div>
+                <div id="options-container" class="options-container">
+                    <!-- Options will be dynamically inserted here -->
+                </div>
+            </div>
+            <div class="navigation-footer">
+                <button id="next-btn" class="main-button nav-button next">Next</button>
+            </div>
+        </div>
+
+        <!-- ==================== RESULT PAGE ==================== -->
+        <div id="result-page" class="page">
+            <div class="app-bar">
+                Results
+            </div>
+            <div class="content-area">
+                <div class="desktop-layout-split">
+                    <div class="results-left-panel">
+                        <h2>Test Completed!</h2>
+                        <div class="score-circle">
+                            <span id="final-score" class="score">0</span>
+                            <span class="total-score">out of 360</span>
+                        </div>
+                        <div class="metrics-grid">
+                            <div class="metric-card"><div id="correct-answers" class="metric-value">0</div><div class="metric-label">Correct</div></div>
+                            <div class="metric-card"><div id="incorrect-answers" class="metric-value">0</div><div class="metric-label">Incorrect</div></div>
+                            <div class="metric-card"><div id="attempted" class="metric-value">0</div><div class="metric-label">Attempted</div></div>
+                            <div class="metric-card"><div id="unattempted" class="metric-value">0</div><div class="metric-label">Unattempted</div></div>
+                            <div class="metric-card" style="grid-column: 1 / -1;"><div id="accuracy" class="metric-value">0%</div><div class="metric-label">Accuracy</div></div>
+                            <div class="metric-card" style="grid-column: 1 / -1;"><div id="time-taken" class="metric-value">00:00</div><div class="metric-label">Total Time</div></div>
+                        </div>
+                    </div>
+                    <div class="results-right-panel">
+                        <button id="explore-mistakes-btn" class="main-button secondary-button">Explore Mistakes</button>
+                        <button id="retake-test-btn" class="main-button">Take Another Test</button>
+                        <a href="https://wa.me/9679344958" target="_blank" rel="noopener noreferrer" class="main-button contact-button">Contact Us</a>
+                        <p class="disclaimer">Like this test? If you want more tests like this, contact us. Trust me, I will not disappoint you 😊.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== MISTAKES PAGE ==================== -->
+        <div id="mistakes-page" class="page">
+             <div class="app-bar">
+                <button id="back-to-results-btn" class="back-button">&larr;</button>
+                Mistake Analysis
+            </div>
+            <div id="mistakes-list" class="content-area">
+                <!-- Dynamically generated list of mistakes -->
+            </div>
+        </div>
+
+        <!-- ==================== CONFIRM DIALOG ==================== -->
+        <div id="confirm-dialog-overlay" class="dialog-overlay hidden">
+            <div class="dialog-box">
+                <p id="dialog-message" class="dialog-message">Are you sure?</p>
+                <div class="dialog-buttons">
+                    <button id="confirm-no-btn" class="dialog-button secondary">No</button>
+                    <button id="confirm-yes-btn" class="dialog-button primary">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const questions = [
+                {
+                    q: "If A, B, C are three sets, then \\(A \\cap (B \\cup C)\\) is equal to",
+                    opts: ["\\((A \\cup B) \\cap (A \\cup C)\\)", "\\((A \\cap B) \\cup (A \\cap C)\\)", "\\((A \\cap B) \\cup (A \\cup C)\\)", "None of these"],
+                    ans: 1,
+                    exp: "This is the distributive law of set intersection over union. It states that \\(A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)\\). An element in \\(A \\cap (B \\cup C)\\) must be in A AND it must be in B or C. This is the same as saying the element is in (A and B) OR it is in (A and C)."
+                },
+                {
+                    q: "If A = {1, 2, 4}, B = {2, 4, 5}, C = {2, 5}, then \\((A - B) \\times (B - C)\\) is",
+                    opts: ["{(1, 2), (1, 5), (4, 2, 5)}", "{(1, 4)}", "(1, 4)", "None of these"],
+                    ans: 1,
+                    exp: "First, we compute the set differences:<br>• \\(A - B\\) contains elements in A but not in B. So, \\(A - B = \\{1, 2, 4\\} - \\{2, 4, 5\\} = \\{1\\}\\).<br>• \\(B - C\\) contains elements in B but not in C. So, \\(B - C = \\{2, 4, 5\\} - \\{2, 5\\} = \\{4\\}\\).<br>Next, we compute the Cartesian product: \\((A - B) \\times (B - C) = \\{1\\} \\times \\{4\\} = \\{(1, 4)\\}\\)."
+                },
+                {
+                    q: "If (1, 3), (2, 5) and (3, 3) are three elements of \\(A \\times B\\) and the total number of elements in \\(A \\times B\\) is 6, then the remaining elements of \\(A \\times B\\) are",
+                    opts: ["(1, 5), (2, 3), (3, 5)", "(5, 1), (3, 2), (5, 3)", "(1, 5), (2, 3), (5, 3)", "None of these"],
+                    ans: 0,
+                    exp: "From the given elements of \\(A \\times B\\), we can deduce the elements of A and B.<br>The first components of the pairs belong to A: \\(A \\supseteq \\{1, 2, 3\\}\\).<br>The second components of the pairs belong to B: \\(B \\supseteq \\{3, 5\\}\\).<br>We are given \\(n(A \\times B) = n(A) \\times n(B) = 6\\). Since \\(n(A) \\ge 3\\) and \\(n(B) \\ge 2\\), the only possibility is \\(n(A)=3\\) and \\(n(B)=2\\).<br>So, \\(A = \\{1, 2, 3\\}\\) and \\(B = \\{3, 5\\}\\).<br>The full set \\(A \\times B\\) is \\(\\{(1,3), (1,5), (2,3), (2,5), (3,3), (3,5)\\}\\).<br>The given elements are (1,3), (2,5), (3,3). The remaining elements are (1,5), (2,3), (3,5)."
+                },
+                {
+                    q: "A = {1, 2, 3} and B = {3, 8}, then \\((A \\cup B) \\times (A \\cap B)\\) is",
+                    opts: ["{(3, 1), (3, 2), (3, 3), (3, 8)}", "{(1, 3), (2, 3), (3, 3), (8, 3)}", "{(1, 2), (2, 2), (3, 3), (8, 8)}", "{(8, 3), (8, 2), (8, 1), (8, 8)}"],
+                    ans: 1,
+                    exp: "First, we find the union and intersection of A and B.<br>• Union: \\(A \\cup B = \\{1, 2, 3\\} \\cup \\{3, 8\\} = \\{1, 2, 3, 8\\}\\).<br>• Intersection: \\(A \\cap B = \\{1, 2, 3\\} \\cap \\{3, 8\\} = \\{3\\}\\).<br>Now, we compute the Cartesian product: \\((A \\cup B) \\times (A \\cap B) = \\{1, 2, 3, 8\\} \\times \\{3\\} = \\{(1, 3), (2, 3), (3, 3), (8, 3)\\}\\)."
+                },
+                {
+                    q: "If A = {1, 2}, B = {2, 5, 6}, then \\((A - B) \\times (A \\cap B)\\) is",
+                    opts: ["{(3, 2), (3, 3), (3, 5)}", "{(3, 2), (3, 5), (3, 6)}", "{(3, 2), (3, 5)}", "None of these"],
+                    ans: 3,
+                    exp: "Let's compute the required sets first.<br>• \\(A - B = \\{1, 2\\} - \\{2, 5, 6\\} = \\{1\\}\\).<br>• \\(A \\cap B = \\{1, 2\\} \\cap \\{2, 5, 6\\} = \\{2\\}\\).<br>The Cartesian product is \\(\\{1\\} \\times \\{2\\} = \\{(1, 2)\\}\\).<br>Since this result is not among options (a), (b), or (c), the correct choice is 'None of these'."
+                },
+                {
+                    q: "If \\(n(A) = 4\\), \\(n(B) = 3\\), \\(n(A \\times B \\times C) = 24\\), then \\(n(C)\\) is equal to",
+                    opts: ["288", "1", "12", "17", "2"],
+                    ans: 4,
+                    exp: "The number of elements in the Cartesian product of sets is the product of the number of elements in each set. The formula is \\(n(A \\times B \\times C) = n(A) \\times n(B) \\times n(C)\\).<br>Substituting the given values: \\(24 = 4 \\times 3 \\times n(C)\\).<br>\\(24 = 12 \\times n(C)\\).<br>Dividing both sides by 12, we get \\(n(C) = 2\\)."
+                },
+                {
+                    q: "The number of elements in the set \\({(a,b): 2a^2 + 3b^2 = 35, a,b \\in Z}\\), where Z is the set of all integers, is",
+                    opts: ["2", "4", "8", "12", "16"],
+                    ans: 2,
+                    exp: "We need to find integer pairs (a, b) that satisfy \\(2a^2 + 3b^2 = 35\\). We can test possible integer values for 'b' to see if they yield an integer 'a'.<br>• If \\(b=\\pm 1\\), \\(2a^2 + 3(1) = 35 \\Rightarrow 2a^2=32 \\Rightarrow a^2=16 \\Rightarrow a=\\pm 4\\). This gives 4 pairs: (4,1), (-4,1), (4,-1), (-4,-1).<br>• If \\(b=\\pm 3\\), \\(2a^2 + 3(9) = 35 \\Rightarrow 2a^2=8 \\Rightarrow a^2=4 \\Rightarrow a=\\pm 2\\). This gives 4 pairs: (2,3), (-2,3), (2,-3), (-2,-3).<br>• If \\(b=0\\) or \\(|b|=2\\) or \\(|b|>3\\), there are no integer solutions for 'a'.<br>Total number of pairs is 4 + 4 = 8."
+                },
+                {
+                    q: "If A = {1,2,3,4}, B = {a,b} and f is a mapping such that \\(f: A \\to B\\), then \\(A \\times B\\) is",
+                    opts: ["{(a, 1), (3, b)}", "{(a, 2), (4, b)}", "{(1, a), (1, b), (2, a), (2, b), (3, a), (3, b), (4, a), (4, b)}", "None of the above"],
+                    ans: 2,
+                    exp: "The question asks for the Cartesian product \\(A \\times B\\), which is independent of any specific mapping 'f' from A to B. The product is the set of all possible ordered pairs where the first element is from A and the second is from B.<br>\\(A \\times B = \\{(1, a), (1, b), (2, a), (2, b), (3, a), (3, b), (4, a), (4, b)\\}\\)."
+                },
+                {
+                    q: "If A = {x, y}, then the power set of A is",
+                    opts: ["\\({x^2, y^2}\\)", "\\({\\phi, x, y}\\)", "\\({\\phi, \\{x\\}, \\{y\\}}\\)", "\\({\\phi, \\{x\\}, \\{y\\}, \\{x, y\\}}\\)" ],
+                    ans: 3,
+                    exp: "The power set of a set A, denoted \\(\\mathcal{P}(A)\\), is the set of all subsets of A, including the empty set \\(\\phi\\) and the set A itself.<br>For A = {x, y}, the subsets are:<br>• The empty set: \\(\\phi\\)<br>• Subsets with one element: \\(\\{x\\}, \\{y\\}\\)<br>• Subset with two elements: \\(\\{x, y\\}\\)<br>So, the power set is \\(\\mathcal{P}(A) = \\{\\phi, \\{x\\}, \\{y\\}, \\{x, y\\}\\}\\)."
+                },
+                {
+                    q: "A set contains 2n+1 elements. The number of subsets of this set containing more than n elements is equal to",
+                    opts: ["\\(2^{n-1}\\)", "\\(2^n\\)", "\\(2^{n+1}\\)", "\\(2^{2n}\\)"],
+                    ans: 3,
+                    exp: "Let the set be S with \\(|S| = 2n+1\\). The total number of subsets is \\(2^{2n+1}\\).<br>By the symmetry of binomial coefficients, \\(C(m, k) = C(m, m-k)\\). For \\(m=2n+1\\), the number of subsets with k elements equals the number of subsets with \\(2n+1-k\\) elements.<br>The total number of subsets can be split into two equal halves: those with size 0 to n, and those with size n+1 to 2n+1. The question asks for the number of subsets with more than n elements, which is the sum from k=n+1 to 2n+1.<br>This is exactly half of the total number of subsets. So, the count is \\(\\frac{1}{2} \\times 2^{2n+1} = 2^{2n}\\)."
+                },
+                {
+                    q: "Which of the following is a true statement?",
+                    opts: ["\\({a} \\in \\{a, b, c\\}\\)", "\\({a} \\subseteq \\{a, b, c\\}\\)", "\\(a \\in \\{a, b, c\\}\\)", "None of these"],
+                    ans: 1,
+                    exp: "Let's analyze the options for the set S = {a, b, c}.<br>• (a) \\(\\{a\\} \\in S\\): This is false. The elements of S are 'a', 'b', and 'c', not the set {a}.<br>• (b) \\(\\{a\\} \\subseteq S\\): This is true. The set {a} is a subset of S because every element of {a} (which is just 'a') is also an element of S.<br>• (c) \\(a \\in S\\): This is also true. 'a' is an element of the set S.<br>Since the quiz requires a single best answer and both (b) and (c) are true statements, we choose (b) which describes the relationship between two sets (subset), a key concept."
+                },
+                {
+                    q: "If A = {x : x is a multiple of 4} and B = {x : x is a multiple of 6}, then \\(A \\cap B\\) consists of all multiples of",
+                    opts: ["16", "12", "8", "4"],
+                    ans: 1,
+                    exp: "The intersection \\(A \\cap B\\) contains elements that are in both A and B. This means we are looking for numbers that are multiples of both 4 and 6.<br>A number that is a multiple of both 4 and 6 must be a multiple of their least common multiple (LCM).<br>LCM(4, 6) = 12.<br>Therefore, \\(A \\cap B\\) consists of all multiples of 12."
+                },
+                {
+                    q: "A class has 175 students. The following data shows the number of students obtaining one or more subjects: Mathematics 100, Physics 70, Chemistry 46, Mathematics and Physics 30, Mathematics and Chemistry 28, Physics and Chemistry 23, Mathematics and Physics and Chemistry 18. How many students have only Mathematics alone?",
+                    opts: ["35", "48", "60", "22", "30"],
+                    ans: 2,
+                    exp: "Let M, P, C be the sets of students in Mathematics, Physics, and Chemistry.<br>We want to find the number of students in Mathematics only. A student in 'M only' is in M, but not in (M and P) and not in (M and C). The count for (M and P) and (M and C) includes those taking all three, so we must add that count back. <br>\\(n(M \\text{ only}) = n(M) - n(M \\cap P) - n(M \\cap C) + n(M \\cap P \\cap C)\\).<br>\\(n(M \\text{ only}) = 100 - 30 - 28 + 18 = 100 - 58 + 18 = 60\\)."
+                },
+                {
+                    q: "Consider the following relations<br>(1) \\(A - B = A - (A \\cap B)\\)<br>(2) \\(A = (A \\cap B) \\cup (A - B)\\)<br>(3) \\(A - (B \\cup C) = (A - B) \\cup (A - C)\\)<br>Which of these is/are correct?",
+                    opts: ["1 and 3", "2 only", "2 and 3", "1 and 2"],
+                    ans: 3,
+                    exp: "Let's check each statement:<br>1) \\(A - B = A - (A \\cap B)\\): This is correct. Removing elements of B from A is the same as removing only the elements that A and B have in common from A.<br>2) \\(A = (A \\cap B) \\cup (A - B)\\): This is correct. The set A can be partitioned into two disjoint parts: the part it shares with B (\\(A \\cap B\\)) and the part it does not share with B (\\(A - B\\)).<br>3) \\(A - (B \\cup C) = (A - B) \\cup (A - C)\\): This is incorrect. The correct form of De Morgan's law for set difference is \\(A - (B \\cup C) = (A - B) \\cap (A - C)\\).<br>Therefore, statements 1 and 2 are correct."
+                },
+                {
+                    q: "If two sets A and B are having 99 elements in common, then the number of elements common to each of the sets \\(A \\times B\\) and \\(B \\times A\\) are",
+                    opts: ["\\(2^{99}\\)", "\\(99^2\\)", "100", "18", "9"],
+                    ans: 1,
+                    exp: "We are asked for the number of elements in \\((A \\times B) \\cap (B \\times A)\\).<br>The intersection of two Cartesian products can be expressed as: \\((A \\times B) \\cap (B \\times A) = (A \\cap B) \\times (B \\cap A)\\).<br>We are given that A and B have 99 elements in common, so \\(n(A \\cap B) = 99\\). Since intersection is commutative, \\(n(B \\cap A) = 99\\) as well.<br>The number of elements in the resulting Cartesian product is \\(n((A \\cap B) \\times (B \\cap A)) = n(A \\cap B) \\times n(B \\cap A) = 99 \\times 99 = 99^2\\)."
+                },
+                {
+                    q: "Given, \\(n(U) = 20\\), \\(n(A) = 12\\), \\(n(B) = 9\\), \\(n(A \\cap B) = 4\\), where U is the universal set, A and B are subsets of U, then \\(n((A \\cup B)^c)\\) is equal to",
+                    opts: ["17", "9", "11", "3", "1"],
+                    ans: 3,
+                    exp: "We need to find the number of elements in the complement of \\(A \\cup B\\).<br>First, calculate \\(n(A \\cup B)\\) using the inclusion-exclusion principle: \\(n(A \\cup B) = n(A) + n(B) - n(A \\cap B) = 12 + 9 - 4 = 17\\).<br>The number of elements in the complement is the number of elements in the universal set minus the number of elements in the set itself: \\(n((A \\cup B)^c) = n(U) - n(A \\cup B) = 20 - 17 = 3\\)."
+                },
+                {
+                    q: "If A = {1, 2, 3} and B = {4, 5}, then the number of relations from A to B is",
+                    opts: ["32", "64", "16", "8"],
+                    ans: 1,
+                    exp: "A relation from A to B is any subset of the Cartesian product \\(A \\times B\\).<br>First, find the number of elements in A and B: \\(n(A) = 3\\) and \\(n(B) = 2\\).<br>The number of elements in the Cartesian product is \\(n(A \\times B) = n(A) \\times n(B) = 3 \\times 2 = 6\\).<br>The number of possible relations is the number of subsets of \\(A \\times B\\), which is \\(2^{n(A \\times B)} = 2^6 = 64\\)."
+                },
+                {
+                    q: "The symmetric difference of sets A and B is denoted by \\(A \\triangle B\\) and is defined as \\(A \\triangle B = (A - B) \\cup (B - A)\\). If A = {1, 2, 3, 4} and B = {3, 4, 5, 6}, then \\(A \\triangle B\\) is",
+                    opts: ["{1, 2, 5, 6}", "{3, 4}", "{1, 2, 3, 4, 5, 6}", "\\(\\phi\\)"],
+                    ans: 0,
+                    exp: "The symmetric difference \\(A \\triangle B\\) contains all elements that are in either A or B, but not in both.<br>First, find the differences:<br>• \\(A - B = \\{1, 2, 3, 4\\} - \\{3, 4, 5, 6\\} = \\{1, 2\\}\\).<br>• \\(B - A = \\{3, 4, 5, 6\\} - \\{1, 2, 3, 4\\} = \\{5, 6\\}\\).<br>Now, find the union of these two sets:<br>\\((A - B) \\cup (B - A) = \\{1, 2\\} \\cup \\{5, 6\\} = \\{1, 2, 5, 6\\}\\)."
+                },
+                {
+                    q: "If \\(A \\subseteq B\\) and \\(B \\subseteq C\\), then which of the following is always true?",
+                    opts: ["\\(A \\subseteq C\\)", "\\(C \\subseteq A\\)", "\\(A = C\\)", "None of these"],
+                    ans: 0,
+                    exp: "This property is known as the transitivity of the subset relation.<br>If \\(A \\subseteq B\\), it means every element of A is also in B.<br>If \\(B \\subseteq C\\), it means every element of B is also in C.<br>Combining these, if an element is in A, it must be in B, and if it's in B, it must be in C. Therefore, every element of A is also in C, which means \\(A \\subseteq C\\)."
+                },
+                {
+                    q: "The power set of {a, b} has how many elements?",
+                    opts: ["2", "3", "4", "8"],
+                    ans: 2,
+                    exp: "Let S = {a, b}. The number of elements in S is \\(n(S) = 2\\).<br>The number of elements in the power set of S, denoted \\(n(\\mathcal{P}(S))\\), is given by the formula \\(2^{n(S)}\\).<br>So, the number of elements is \\(2^2 = 4\\). The subsets are \\(\\phi, \\{a\\}, \\{b\\}, \\{a, b\\}\\)."
+                },
+                {
+                    q: "If A = {x : x is a prime number less than 10} and B = {x : x is an odd number less than 10}, then \\(A \\cap B\\) is",
+                    opts: ["{3, 5, 7}", "{2, 3, 5, 7}", "{1, 3, 5, 7, 9}", "{2}"],
+                    ans: 0,
+                    exp: "First, let's list the elements of each set.<br>Set A (prime numbers less than 10): \\(A = \\{2, 3, 5, 7\\}\\).<br>Set B (odd numbers less than 10): \\(B = \\{1, 3, 5, 7, 9\\}\\).<br>The intersection \\(A \\cap B\\) contains elements that are common to both sets.<br>\\(A \\cap B = \\{2, 3, 5, 7\\} \\cap \\{1, 3, 5, 7, 9\\} = \\{3, 5, 7\\}\\)."
+                },
+                {
+                    q: "In a group of 50 people, 35 speak English, 25 speak French, and 15 speak both languages. How many people speak neither language?",
+                    opts: ["5", "10", "15", "0"],
+                    ans: 0,
+                    exp: "Let E be the set of English speakers and F be the set of French speakers. The total number of people is the size of our universal set, \\(n(U) = 50\\).<br>First, find the number of people who speak at least one language, \\(n(E \\cup F)\\).<br>\\(n(E \\cup F) = n(E) + n(F) - n(E \\cap F) = 35 + 25 - 15 = 45\\).<br>The number of people who speak neither language is the total number of people minus those who speak at least one: \\(n(U) - n(E \\cup F) = 50 - 45 = 5\\)."
+                },
+                {
+                    q: "If \\(A \\times B\\) has 12 elements and A has 4 elements, then B has",
+                    opts: ["2 elements", "3 elements", "4 elements", "8 elements"],
+                    ans: 1,
+                    exp: "The number of elements in a Cartesian product is the product of the number of elements in the individual sets: \\(n(A \\times B) = n(A) \\times n(B)\\).<br>We are given \\(n(A \\times B) = 12\\) and \\(n(A) = 4\\).<br>Substituting the values: \\(12 = 4 \\times n(B)\\).<br>Solving for \\(n(B)\\), we get \\(n(B) = 12 / 4 = 3\\). So, B has 3 elements."
+                },
+                {
+                    q: "Which of the following represents the associative property of union?",
+                    opts: ["\\(A \\cup B = B \\cup A\\)", "\\((A \\cup B) \\cup C = A \\cup (B \\cup C)\\)", "\\(A \\cup \\phi = A\\)", "\\(A \\cup U = U\\)"],
+                    ans: 1,
+                    exp: "The associative property states that the grouping of sets in a sequence of the same operation does not change the result.<br>• (a) is the commutative property.<br>• (b) is the associative property. It shows that for a union of three sets, you can either unite A and B first, or B and C first, and the final result will be the same.<br>• (c) is the identity property.<br>• (d) is a property involving the universal set."
+                },
+                {
+                    q: "If A = {1, 2}, then \\(A \\times A\\) is",
+                    opts: ["{1, 2, 4}", "{(1,1), (1,2), (2,1), (2,2)}", "{1, 2}", "{(1,2), (2,1)}"],
+                    ans: 1,
+                    exp: "The Cartesian product \\(A \\times A\\) is the set of all ordered pairs (a, b) where both a and b are from set A.<br>Given \\(A = \\{1, 2\\}\\), we pair each element with every element (including itself):<br>\\(A \\times A = \\{(1, 1), (1, 2), (2, 1), (2, 2)\\}\\)."
+                },
+                {
+                    q: "The identity element for intersection of sets is",
+                    opts: ["\\(\\phi\\)", "U (universal set)", "The set itself", "None of these"],
+                    ans: 1,
+                    exp: "The identity element 'I' for an operation '*' on a set 'S' is an element such that for any \\(A \\in S\\), \\(A * I = A\\).<br>For the intersection operation (\\(\\cap\\)) on the power set of U, we need a set 'I' such that \\(A \\cap I = A\\) for any set A.<br>This is true only when I is the universal set U, because intersecting any set A with the universal set U yields the set A itself."
+                },
+                {
+                    q: "If A and B are finite sets with \\(n(A) = 7\\), \\(n(B) = 5\\), and \\(n(A \\cup B) = 10\\), then \\(n(A \\cap B)\\) is",
+                    opts: ["2", "3", "12", "35"],
+                    ans: 0,
+                    exp: "We use the principle of inclusion-exclusion for two sets: \\(n(A \\cup B) = n(A) + n(B) - n(A \\cap B)\\).<br>We can rearrange this formula to solve for the intersection: \\(n(A \\cap B) = n(A) + n(B) - n(A \\cup B)\\).<br>Substituting the given values: \\(n(A \\cap B) = 7 + 5 - 10 = 12 - 10 = 2\\)."
+                },
+                {
+                    q: "The complement of the universal set U is",
+                    opts: ["U", "\\(\\phi\\)", "U itself", "Cannot be determined"],
+                    ans: 1,
+                    exp: "The complement of a set A (denoted \\(A^c\\)) contains all elements from the universal set U that are not in A. So, \\(A^c = U - A\\).<br>The complement of the universal set U itself would be \\(U^c = U - U\\), which is the set of all elements in U that are not in U. No element satisfies this, so the result is the empty set, \\(\\phi\\)."
+                },
+                {
+                    q: "If A = \\({x : x^2 - 5x + 6 = 0}\\), then A is",
+                    opts: ["{2, 3}", "{-2, -3}", "{6}", "\\(\\phi\\)"],
+                    ans: 0,
+                    exp: "We need to solve the quadratic equation \\(x^2 - 5x + 6 = 0\\) to find the elements of set A.<br>We can factor the quadratic: \\((x - 2)(x - 3) = 0\\).<br>The solutions are \\(x = 2\\) and \\(x = 3\\).<br>Therefore, the set A in roster form is \\(A = \\{2, 3\\}\\)."
+                },
+                {
+                    q: "De Morgan's law states that \\((A \\cup B)^c\\) equals",
+                    opts: ["\\(A^c \\cup B^c\\)", "\\(A^c \\cap B^c\\)", "\\(A \\cap B\\)", "\\(A \\cup B\\)"],
+                    ans: 1,
+                    exp: "De Morgan's laws describe the relationship between union, intersection, and complement.<br>The first law states that the complement of the union of two sets is the intersection of their complements: \\((A \\cup B)^c = A^c \\cap B^c\\).<br>The second law is \\((A \\cap B)^c = A^c \\cup B^c\\)."
+                }
+            ];
+
+            const STATE_KEY = 'nimcetTestState';
+
+            // --- DOM Element Selectors ---
+            const startBtn = document.getElementById('start-test-btn');
+            const retakeTestBtn = document.getElementById('retake-test-btn');
+            const pages = document.querySelectorAll('.page');
+            const questionNumberEl = document.getElementById('question-number');
+            const questionTextEl = document.getElementById('question-text');
+            const optionsContainerEl = document.getElementById('options-container');
+            const nextBtn = document.getElementById('next-btn');
+            const timerEl = document.getElementById('timer');
+            const timerProgressBar = document.getElementById('timer-progress-bar');
+            const finalScoreEl = document.getElementById('final-score');
+            const accuracyEl = document.getElementById('accuracy');
+            const timeTakenEl = document.getElementById('time-taken');
+            const correctAnswersEl = document.getElementById('correct-answers');
+            const incorrectAnswersEl = document.getElementById('incorrect-answers');
+            const attemptedEl = document.getElementById('attempted');
+            const unattemptedEl = document.getElementById('unattempted');
+            const exploreMistakesBtn = document.getElementById('explore-mistakes-btn');
+            const backToResultsBtn = document.getElementById('back-to-results-btn');
+            const mistakesListEl = document.getElementById('mistakes-list');
+            const confirmDialog = document.getElementById('confirm-dialog-overlay');
+            const dialogMessageEl = document.getElementById('dialog-message');
+            const confirmYesBtn = document.getElementById('confirm-yes-btn');
+            const confirmNoBtn = document.getElementById('confirm-no-btn');
+
+            // --- State Variables ---
+            let currentQuestionIndex = 0;
+            let userAnswers = new Array(questions.length).fill(null);
+            let questionTimer;
+            let timeLeft = 0;
+            const TIME_PER_QUESTION = 90; 
+            let testStartTime;
+            let currentPageId = '';
+            let confirmYesCallback = () => {};
+
+            // --- Core Functions ---
+            
+            function showPage(pageId, mode = 'push') {
+                if (currentPageId === pageId) return;
+
+                const lastPageId = currentPageId;
+                currentPageId = pageId;
+
+                pages.forEach(page => {
+                    page.classList.remove('active', 'inactive-left');
+                    if (page.id === pageId) {
+                        page.classList.add('active');
+                    } else if (page.id === lastPageId) {
+                        page.classList.add('inactive-left');
+                    }
+                });
+
+                if (mode === 'push') {
+                    history.pushState({ page: pageId }, '', `#${pageId}`);
+                } else if (mode === 'replace') {
+                    history.replaceState({ page: pageId }, '', `#${pageId}`);
+                }
+                
+                const pageToShow = document.getElementById(pageId);
+                if (pageToShow) {
+                    const contentArea = pageToShow.querySelector('.content-area');
+                    if (contentArea) contentArea.scrollTop = 0;
+                }
+            }
+            
+            function updateAccuracyColor(accuracy) {
+                accuracyEl.style.color = 'var(--danger-color)'; // Default
+                if (accuracy >= 75) {
+                    accuracyEl.style.color = 'var(--success-color)';
+                } else if (accuracy >= 40) {
+                    accuracyEl.style.color = 'var(--warning-color)';
+                }
+            }
+
+            function displayResults(results) {
+                finalScoreEl.textContent = results.score;
+                accuracyEl.textContent = `${results.accuracy}%`;
+                timeTakenEl.textContent = formatTime(results.totalTime);
+                correctAnswersEl.textContent = results.correctCount;
+                incorrectAnswersEl.textContent = results.incorrectCount;
+                attemptedEl.textContent = results.attemptedCount;
+                unattemptedEl.textContent = results.unattemptedCount;
+                updateAccuracyColor(results.accuracy);
+
+                const metricCards = document.querySelectorAll('.metric-card');
+                metricCards.forEach((card, index) => {
+                    card.style.animationDelay = `${index * 80}ms`;
+                });
+            }
+
+            function resetApp() {
+                clearInterval(questionTimer);
+                currentQuestionIndex = 0;
+                userAnswers = new Array(questions.length).fill(null);
+                testStartTime = null;
+                localStorage.removeItem(STATE_KEY);
+
+                const rules = document.querySelectorAll('#rules-list li');
+                rules.forEach((rule, index) => {
+                    rule.style.animationDelay = `${index * 50}ms`;
+                });
+            }
+
+            function startTest() {
+                testStartTime = Date.now();
+                loadQuestion(0);
+                showPage('test-page');
+            }
+            
+            function loadQuestion(index) {
+                clearInterval(questionTimer);
+                const question = questions[index];
+                questionNumberEl.textContent = `Question ${index + 1} of ${questions.length}`;
+                questionTextEl.innerHTML = question.q;
+                
+                optionsContainerEl.innerHTML = '';
+                optionsContainerEl.classList.remove('disabled');
+                
+                question.opts.forEach((option, i) => {
+                    const optionEl = document.createElement('div');
+                    optionEl.className = 'option';
+                    optionEl.style.animationDelay = `${i * 80}ms`;
+                    optionEl.innerHTML = `<span class="option-label">${String.fromCharCode(65 + i)}</span><span class="option-text">${option}</span>`;
+                    optionEl.addEventListener('click', () => selectOption(i, optionEl));
+                    
+                    if (userAnswers[index] === i) {
+                        optionEl.classList.add('selected');
+                    }
+                    
+                    optionsContainerEl.appendChild(optionEl);
+                });
+
+                if (window.MathJax) {
+                    MathJax.typesetPromise([optionsContainerEl, questionTextEl]).catch(err => console.log('MathJax Typeset Error:', err));
+                }
+                updateNextButton();
+                startQuestionTimer();
+            }
+
+            function startQuestionTimer() {
+                timeLeft = TIME_PER_QUESTION;
+                timerEl.textContent = formatTime(timeLeft);
+                timerProgressBar.style.transition = 'none';
+                timerProgressBar.style.width = '100%';
+                
+                void timerProgressBar.offsetWidth; 
+                
+                timerProgressBar.style.transition = `width ${TIME_PER_QUESTION}s linear`;
+                timerProgressBar.style.width = '0%';
+
+                questionTimer = setInterval(() => {
+                    timeLeft--;
+                    timerEl.textContent = formatTime(timeLeft);
+                    if (timeLeft <= 0) {
+                        clearInterval(questionTimer);
+                        disableOptions();
+                        setTimeout(handleNext, 1500); 
+                    }
+                }, 1000);
+            }
+
+            function disableOptions() {
+                optionsContainerEl.classList.add('disabled');
+            }
+
+            function formatTime(seconds) {
+                const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+                const secs = (seconds % 60).toString().padStart(2, '0');
+                return `${mins}:${secs}`;
+            }
+
+            function selectOption(optionIndex, optionElement) {
+                if(optionsContainerEl.classList.contains('disabled')) return;
+                userAnswers[currentQuestionIndex] = optionIndex;
+                document.querySelectorAll('#options-container .option').forEach(opt => opt.classList.remove('selected'));
+                optionElement.classList.add('selected');
+            }
+
+            function updateNextButton() {
+                if (currentQuestionIndex === questions.length - 1) {
+                    nextBtn.textContent = 'Finish Test';
+                    nextBtn.classList.add('finish');
+                } else {
+                    nextBtn.textContent = 'Next';
+                    nextBtn.classList.remove('finish');
+                }
+            }
+            
+            function handleNext() {
+                clearInterval(questionTimer);
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    loadQuestion(currentQuestionIndex);
+                } else {
+                    finishTest();
+                }
+            }
+
+            function finishTest() {
+                const totalTime = Math.floor((Date.now() - testStartTime) / 1000);
+                let score = 0, correctCount = 0, incorrectCount = 0, attemptedCount = 0;
+                questions.forEach((q, index) => {
+                    if (userAnswers[index] !== null) {
+                        attemptedCount++;
+                        if (userAnswers[index] === q.ans) {
+                            score += 12;
+                            correctCount++;
+                        } else {
+                            score -= 3;
+                            incorrectCount++;
+                        }
+                    }
+                });
+
+                const unattemptedCount = questions.length - attemptedCount;
+                const accuracy = attemptedCount > 0 ? parseFloat(((correctCount / attemptedCount) * 100).toFixed(1)) : 0;
+                
+                const results = {
+                    score, accuracy, totalTime, correctCount, incorrectCount,
+                    attemptedCount, unattemptedCount
+                };
+                
+                displayResults(results);
+                saveStateToLocalStorage(results);
+                showPage('result-page');
+            }
+            
+            function showMistakes() {
+                let mistakeHtml = '';
+                let mistakeFound = false;
+                let mistakeDelay = 0;
+
+                questions.forEach((q, index) => {
+                    if (userAnswers[index] !== null && userAnswers[index] !== q.ans) {
+                        mistakeFound = true;
+                        const userAnswerText = q.opts[userAnswers[index]];
+                        const correctAnswerText = q.opts[q.ans];
+                        
+                        mistakeHtml += `
+                            <div class="mistake-item" style="animation-delay: ${mistakeDelay * 100}ms;">
+                                <div class="mistake-question"><strong>Q${index + 1}:</strong> ${q.q}</div>
+                                <div class="mistake-answers">
+                                    <p class="your-answer"><strong>Your Answer:</strong> ${userAnswerText}</p>
+                                    <p class="correct-answer"><strong>Correct Answer:</strong> ${correctAnswerText}</p>
+                                </div>
+                                <div class="mistake-explanation">
+                                    <h4>Explanation</h4>
+                                    <p>${q.exp}</p>
+                                </div>
+                            </div>`;
+                        mistakeDelay++;
+                    }
+                });
+                
+                if (!mistakeFound) {
+                    mistakeHtml = `<div class="mistake-item" style="text-align: center; font-size: 18px; color: var(--text-secondary-color); border-left-color: var(--success-color);">Congratulations! You made no mistakes.</div>`;
+                }
+                
+                mistakesListEl.innerHTML = mistakeHtml;
+                showPage('mistakes-page');
+
+                if (window.MathJax) {
+                    setTimeout(() => {
+                       MathJax.typesetPromise([mistakesListEl]).catch(err => console.log('MathJax Typeset Error:', err));
+                    }, 0);
+                }
+            }
+            
+            function showConfirmDialog(message, onYes) {
+                dialogMessageEl.textContent = message;
+                confirmYesCallback = onYes;
+                confirmDialog.classList.remove('hidden');
+            }
+            
+            function hideConfirmDialog() {
+                confirmDialog.classList.add('hidden');
+            }
+
+            // --- State Management ---
+            function saveStateToLocalStorage(results) {
+                const state = {
+                    results: results,
+                    userAnswers: userAnswers,
+                    lastPage: 'result-page'
+                };
+                localStorage.setItem(STATE_KEY, JSON.stringify(state));
+            }
+
+            function restoreStateFromLocalStorage() {
+                const savedStateJSON = localStorage.getItem(STATE_KEY);
+                if (savedStateJSON) {
+                    const savedState = JSON.parse(savedStateJSON);
+                    if (savedState.lastPage === 'result-page' && savedState.results) {
+                        userAnswers = savedState.userAnswers;
+                        displayResults(savedState.results);
+                        showPage('result-page', 'replace');
+                        return true; // State was restored
+                    }
+                }
+                return false; // No state restored
+            }
+
+            // --- Event Listeners ---
+            startBtn.addEventListener('click', () => {
+                resetApp();
+                startTest();
+            });
+            retakeTestBtn.addEventListener('click', () => {
+                resetApp();
+                showPage('home-page', 'replace');
+            });
+            nextBtn.addEventListener('click', handleNext);
+            exploreMistakesBtn.addEventListener('click', showMistakes);
+            backToResultsBtn.addEventListener('click', () => history.back());
+            
+            confirmYesBtn.addEventListener('click', () => {
+                hideConfirmDialog();
+                if(typeof confirmYesCallback === 'function') {
+                    confirmYesCallback();
+                }
+            });
+            
+            confirmNoBtn.addEventListener('click', hideConfirmDialog);
+
+            // --- Back Button and History Management ---
+            window.addEventListener('popstate', (event) => {
+                const previousPageId = currentPageId;
+                const targetPageId = event.state ? event.state.page : null;
+                
+                if (!targetPageId && previousPageId !== 'home-page') {
+                    // Reached start of history, but not on home page. Force to home.
+                    history.pushState({ page: 'home-page' }, '', '#home-page');
+                    return; // Prevent default back action
+                }
+                
+                if (previousPageId === 'test-page') {
+                    history.pushState({ page: 'test-page' }, '', '#test-page'); 
+                    showConfirmDialog('Are you sure you want to exit the test?', () => {
+                        resetApp();
+                        showPage('home-page', 'replace');
+                    });
+                } else if (previousPageId === 'result-page') {
+                     history.pushState({ page: 'result-page' }, '', '#result-page');
+                     showConfirmDialog('Are you sure you want to go back to the home page?', () => {
+                        resetApp();
+                        showPage('home-page', 'replace');
+                    });
+                } else if (previousPageId === 'mistakes-page') {
+                    showPage('result-page', 'none');
+                } else {
+                    // Default navigation for other cases
+                    if(targetPageId) showPage(targetPageId, 'none');
+                }
+            });
+
+            // --- Initial Load ---
+            if (!restoreStateFromLocalStorage()) {
+                resetApp();
+                history.replaceState({ page: 'home-page' }, 'Home Page', '#home-page');
+                showPage('home-page', 'none');
+            }
+
+        });
+    </script>
+</body>
+</html>
